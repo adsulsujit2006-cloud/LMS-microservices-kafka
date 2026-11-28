@@ -15,7 +15,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UserResponse {
 
-    private Long id;
 
     private String customerCode;
 
@@ -49,7 +48,5 @@ public class UserResponse {
 
     private Set<RoleResponse> roles;
 
-    private LocalDateTime createdAt;
 
-    private LocalDateTime updatedAt;
 }

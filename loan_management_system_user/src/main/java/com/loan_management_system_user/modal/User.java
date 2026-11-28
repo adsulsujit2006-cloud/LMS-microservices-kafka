@@ -87,6 +87,9 @@ public class User {
     @Column(name = "is_active")
     private Boolean active = true;
 
+    @Column(name = "is_deactive")
+    private Boolean deActive;
+
     @Default
     @Column(name = "account_locked")
     private Boolean accountLocked = false;
