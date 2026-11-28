@@ -25,6 +25,5 @@ public class BranchResponse {
     private String country;
     private String pinCode;
     private Boolean active;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+
 }

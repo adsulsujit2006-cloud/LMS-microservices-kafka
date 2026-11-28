@@ -15,7 +15,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class RoleResponse {
 
-    private Long id;
 
     private RoleType roleName;
 
@@ -23,8 +22,5 @@ public class RoleResponse {
 
     private Boolean active;
 
-    private LocalDateTime createdAt;
-
-    private LocalDateTime updatedAt;
 
 }

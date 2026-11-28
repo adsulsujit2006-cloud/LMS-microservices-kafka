@@ -3,6 +3,7 @@ package com.loan_management_system_user.services.impl;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import javax.validation.Valid;
 
@@ -427,21 +428,39 @@ public class UserServicesImpl implements UserServices {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public UserResponse getUserByAdharNo(String aadhaarNumber) {
-        // TODO Auto-generated method stub
-        return null;
+        log.info("User details by using aadhaar number : {}", aadhaarNumber);
+
+        User user = userRepository.findByAadhaarNumber(aadhaarNumber)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "User not found for given aadhaar number : " + aadhaarNumber));
+
+        return userMapper.toResponse(user);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<UserResponse> getAllUsers() {
-        // TODO Auto-generated method stub
-        return null;
+
+        return userRepository.findAll().stream().map(userMapper::toResponse).collect(Collectors.toList());
+
+
     }
 
     @Override
     public ApiResponse deleteUser(Long id) {
-        // TODO Auto-generated method stub
-        return null;
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found with ID: " + id));
+
+        user.setDeActive(true);
+
+        userRepository.save(user);
+
+        return ApiResponse.builder()
+                .message("User deactivated successfully")
+                .build();
     }
 
     @Override
