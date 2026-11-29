@@ -1,8 +1,11 @@
 package com.loan_management_system_loan_services.modal;
 
 import com.loan_management_system_loan_services.enumes.LoanApplicationStatus;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
 
 import javax.persistence.*;
 import java.time.LocalDate;
@@ -12,6 +15,8 @@ import java.util.List;
 @Data
 @Entity
 @Builder
+@AllArgsConstructor
+@NoArgsConstructor
 @Table(name = "loan_applications",
         indexes = @Index(name = "idx_loan_app_user", columnList = "userId"))
 public class LoanApplication {
@@ -23,7 +28,6 @@ public class LoanApplication {
     // Reference to the User microservice (no FK, no JPA relation)
     @Column(nullable = false)
     private Long userId;
-
     private String loanType;
     private Double requestedAmount;
     private Integer tenureMonths;
@@ -31,6 +35,8 @@ public class LoanApplication {
     private Double monthlyIncome;
     private String employmentType;
     private String purpose;
+    private String adharNo;
+    @CreationTimestamp
     private LocalDate applicationDate;
 
     @Enumerated(EnumType.STRING)
@@ -54,4 +60,13 @@ public class LoanApplication {
 //
     @OneToOne(mappedBy = "application")
     private Loan loan;
+
+    private boolean approve_BM = false;
+
+    private boolean approve_RE = false;
+
+    private boolean approve_OM = false;
+
+    private boolean approve_CM = false;
+
 }
