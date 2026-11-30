@@ -8,7 +8,9 @@ public enum RoleType {
     BRANCH_MANAGER,
 
     REPRESENTATIVE_EXECUTIVE,
+
     OPERATIONS_MANAGER,
+
     CREDIT_MANAGER,
 
     CUSTOMER,

@@ -28,7 +28,10 @@ public class LoanDecision {
     private BigDecimal approvedInterestRate;
 
     private Integer approvedTenureMonths;
+
     private Long reviewedBy;         // reviewer id from the other service
     private String reason;
     private LocalDateTime decidedAt = LocalDateTime.now();
+
+
 }

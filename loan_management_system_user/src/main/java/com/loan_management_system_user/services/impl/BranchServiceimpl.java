@@ -2,6 +2,7 @@ package com.loan_management_system_user.services.impl;
 
 import java.util.List;
 
+import com.loan_management_system_user.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +18,7 @@ import com.loan_management_system_user.repository.BranchRepository;
 import com.loan_management_system_user.services.BranchService;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Slf4j
@@ -113,9 +115,16 @@ public class BranchServiceimpl implements BranchService{
 	}
 
 	@Override
+	@Transactional(readOnly = true)
 	public BranchResponse getBranchById(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+
+		log.info("Branch details using id : {}",id);
+
+		Branch branch= branchRepository.findById(id).orElseThrow(() ->
+				new ResourceNotFoundException(
+						"User not found for given id: " + id));;
+
+		return branchMapper.toResponse(branch);
 	}
 
 	@Override

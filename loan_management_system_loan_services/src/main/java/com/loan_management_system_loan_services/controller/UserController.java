@@ -7,10 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/loan/user")
@@ -21,11 +18,10 @@ public class UserController {
     @Autowired
     private UserIntegrationService userIntegrationService;
 
-    @GetMapping("/{userId}")
-    public ResponseEntity<UserResponse> getUserDetails(@PathVariable Long userId){
-        log.info("REST Request : User details using id : {}",userId);
-        UserResponse response = userIntegrationService.getUserDetails(userId);
-
+    @GetMapping("/aadhaarNumber")
+    public ResponseEntity<UserResponse> getUserDetails( @RequestParam("aadhaarNumber") String aadhaarNumber){
+        log.info("REST Request : User details using aadhaarNumber : {}",aadhaarNumber);
+        UserResponse response = userIntegrationService.getUserDetails(aadhaarNumber);
         return new ResponseEntity<UserResponse>(response, HttpStatus.OK);
     }
 }

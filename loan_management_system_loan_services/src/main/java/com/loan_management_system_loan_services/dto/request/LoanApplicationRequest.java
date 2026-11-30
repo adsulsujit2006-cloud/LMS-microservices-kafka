@@ -24,6 +24,9 @@ public class LoanApplicationRequest {
     @NotBlank(message = "Loan type is required")
     private String loanType;
 
+    @NotBlank(message = "adhar No is required")
+    private String adharNo;
+
     @NotNull(message = "Requested amount is required")
     @Positive(message = "Requested amount must be greater than zero")
     private Double requestedAmount;

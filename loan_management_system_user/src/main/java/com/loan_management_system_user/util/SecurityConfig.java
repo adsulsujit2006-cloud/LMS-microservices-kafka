@@ -19,20 +19,20 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 // User APIs
                 .antMatchers("/api/v1/user/**").permitAll()
 
-                // R.E APIs
+                // Representative Executive APIs
                 .antMatchers(
                         "/api/v1/R.E/login",
                         "/api/v1/R.E/registor/RE"
                 ).permitAll()
 
-                // B.M APIs
+                // Branch Manager APIs
                 .antMatchers(
                         "/api/v1/B.M/login",
                         "/api/v1/B.M/registor/BM"
                 ).permitAll()
 
                 // Branch APIs
-                .antMatchers("/api/v1/branches/register").permitAll()
+                .antMatchers("/api/v1/branches/**").permitAll()
 
                 // Role APIs
                 .antMatchers("/api/v1/role/**").permitAll()
@@ -50,7 +50,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 // Eureka
                 .antMatchers("/eureka/**").permitAll()
 
-                // Remaining APIs
+                // All remaining APIs
                 .anyRequest().authenticated()
 
                 .and()
