@@ -71,6 +71,7 @@ public class Branch {
     @Column(name = "is_active")
     private Boolean active = true;
 
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
