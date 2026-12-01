@@ -1,6 +1,8 @@
 package com.loan_management_system_user.services.impl;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.loan_management_system_user.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -110,8 +112,63 @@ public class BranchServiceimpl implements BranchService{
 
 	@Override
 	public BranchResponse updateBranch(Long id, UpdateBranchRequest request) {
-		// TODO Auto-generated method stub
-		return null;
+		if(request==null){
+			throw new BadRequestException("Branch cannot be null");
+		}
+		Branch branch = branchRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException(
+						"Branch not found for given id: " + id));
+		/*
+		 * Check IFSC code duplicate or not
+		 */
+		if (request.getIfscCode() != null
+				&& !request.getIfscCode().equals(branch.getIfscCode())
+				&& branchRepository.existsByIfscCode(request.getIfscCode())) {
+
+			throw new DuplicateResourceException(
+					"IFSC code already exists, enter unique IFSC code");
+		}
+		/*
+		 * Check email duplicate or not
+		 */
+		if (request.getEmail() != null
+				&& !request.getEmail().equals(branch.getEmail())
+				&& branchRepository.existsByEmail(request.getEmail())) {
+
+			throw new DuplicateResourceException(
+					"Email already exists, enter unique email");
+		}
+		/*
+		 * Check phone number duplicate or not
+		 */
+		if (request.getPhoneNumber() != null
+				&& !request.getPhoneNumber().equals(branch.getPhoneNumber())
+				&& branchRepository.existsByPhoneNumber(request.getPhoneNumber())) {
+
+			throw new DuplicateResourceException(
+					"Phone number already exists, enter new phone number");
+		}
+		/*
+		 * Set updated values
+		 */
+		if (request.getIfscCode() != null) {
+			branch.setIfscCode(request.getIfscCode());
+		}
+
+		if (request.getEmail() != null) {
+			branch.setEmail(request.getEmail());
+		}
+
+		if (request.getPhoneNumber() != null) {
+			branch.setPhoneNumber(request.getPhoneNumber());
+		}
+
+		Branch updatedBranch = branchRepository.save(branch);
+
+		log.info("Branch updated successfully with id {}", id);
+
+		return branchMapper.toResponse(updatedBranch);
+
 	}
 
 	@Override
@@ -129,26 +186,69 @@ public class BranchServiceimpl implements BranchService{
 
 	@Override
 	public List<BranchResponse> getAllBranches() {
-		// TODO Auto-generated method stub
-		return null;
+		log.info("Get all branch details");
+		return branchRepository.findAll().stream().map(branchMapper::toResponse).collect(Collectors.toList());
+
 	}
 
 	@Override
 	public ApiResponse deleteBranch(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+
+		log.info("Delete branch using branch id: {}", id);
+
+		Branch branch = branchRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException(
+						"Branch not found with id: " + id
+				));
+
+		// Soft delete (deactivate branch)
+		branch.setActive(false);
+
+		branchRepository.save(branch);
+
+		return ApiResponse.builder()
+				.status(200)
+				.message("Branch deleted successfully")
+				.timestamp(LocalDateTime.now())
+				.build();
 	}
 
 	@Override
 	public ApiResponse activateBranch(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+
+		log.info("Activate branch using branch id: {}", id);
+
+		Branch branch = branchRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException(
+						"Branch not found with id: " + id
+				));
+
+		branch.setActive(true);
+
+		branchRepository.save(branch);
+
+		return ApiResponse.builder()
+				.status(200)
+				.message("Branch activated successfully")
+				.timestamp(LocalDateTime.now())
+				.build();
 	}
 
 	@Override
 	public ApiResponse deActivateBranch(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+
+		log.info("deActivate branch using branch id : {}",id);
+
+		Branch branch = branchRepository.findById(id).orElseThrow(()->
+				new ResourceNotFoundException("Branch not found in particular id :{}"+id));
+
+		branch.setActive(false);
+		return ApiResponse
+				.builder()
+				.status(200)
+				.message("deActivate Branch successfully")
+				.timestamp(LocalDateTime.now())
+				.build();
 	}
 
 }
