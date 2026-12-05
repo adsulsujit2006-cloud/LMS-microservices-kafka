@@ -7,10 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/lon")
@@ -28,5 +25,11 @@ public class LoanApplicationController {
 
         return new ResponseEntity<LoanApplicationResponse>(response, HttpStatus.CREATED);
 
+    }
+@GetMapping("/details")
+    public ResponseEntity<LoanApplicationResponse> getloanAppDetails(@RequestParam("aadhaarNumber") String aadhaarNumber){
+        LoanApplicationResponse response= loanApplicationService.getUserLoanAppl(aadhaarNumber);
+
+        return new ResponseEntity<>(response,HttpStatus.OK);
     }
 }

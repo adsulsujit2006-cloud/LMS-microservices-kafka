@@ -6,4 +6,6 @@ import com.loan_management_system_loan_services.dto.response.LoanApplicationResp
 public interface LoanApplicationService {
     public LoanApplicationResponse applyForLoan(LoanApplicationRequest request);
 
+    public LoanApplicationResponse getUserLoanAppl(String aadhaarNumber);
+
 }

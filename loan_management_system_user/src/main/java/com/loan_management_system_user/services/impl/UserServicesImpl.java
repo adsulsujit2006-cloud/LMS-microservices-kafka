@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 
 import javax.validation.Valid;
 
+import com.loan_management_system_user.dto.responce.LoanApplicationResponse;
+import com.loan_management_system_user.services.LonApplication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -73,6 +75,9 @@ public class UserServicesImpl implements UserServices {
      */
     @Autowired
     private NotificationClient notificationClient;
+
+    @Autowired
+    private LonApplication lonApplication;
 
     /*
      * This implemented method is Registor user
@@ -430,13 +435,26 @@ public class UserServicesImpl implements UserServices {
     @Override
     @Transactional(readOnly = true)
     public UserResponse getUserByAdharNo(String aadhaarNumber) {
-        log.info("User details by using aadhaar number : {}", aadhaarNumber);
+
+        log.info("User details by using aadhaar number: {}", aadhaarNumber);
+
 
         User user = userRepository.findByAadhaarNumber(aadhaarNumber)
                 .orElseThrow(() -> new ResourceNotFoundException(
-                        "User not found for given aadhaar number : " + aadhaarNumber));
+                        "User not found for given aadhaar number: " + aadhaarNumber
+                ));
 
-        return userMapper.toResponse(user);
+
+        UserResponse userResponse = userMapper.toResponse(user);
+
+
+        LoanApplicationResponse loanApplicationResponse =lonApplication.loanDetails(aadhaarNumber);
+        if(loanApplicationResponse==null){
+            throw new ResourceNotFoundException("Lon application does not found : "+loanApplicationResponse);
+        }
+        userResponse.setLoanApplicationResponse(loanApplicationResponse);
+
+        return userResponse;
     }
 
     @Override
