@@ -1,7 +1,6 @@
 package com.loan_management_system_user.dto.responce;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Set;
 
 import lombok.AllArgsConstructor;
@@ -15,6 +14,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UserResponse {
 
+    private Long userId;
 
     private String customerCode;
 
@@ -42,11 +42,13 @@ public class UserResponse {
 
     private String profilePhoto;
 
+    private LoanApplicationResponse loanApplicationResponse;
+
     private BranchResponse branch;
 
     private AddressResponse address;
+    private Boolean accountLocked;
+    private String password;
 
     private Set<RoleResponse> roles;
-
-
 }

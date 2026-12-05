@@ -1,5 +1,6 @@
 package com.loan_management_system_loan_services.dto.response;
 
+import com.loan_management_system_loan_services.enumes.LoanApplicationStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,7 +16,7 @@ public class LoanApplicationResponse {
 
 
     private Long userId;
-
+    private LoanApplicationStatus status;
 
     private String loanType;
 
