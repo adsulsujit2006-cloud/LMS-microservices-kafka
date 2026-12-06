@@ -11,6 +11,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 public class LoanManagementSystemUserApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(LoanManagementSystemUserApplication.class, args);
 	}
 
