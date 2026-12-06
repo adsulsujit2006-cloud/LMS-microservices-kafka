@@ -1,4 +1,4 @@
-package com.loan_management_system_user.util;
+package com.loan_management_system_user.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
